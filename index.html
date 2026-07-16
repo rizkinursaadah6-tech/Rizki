@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asesmen Diagnostik Non-Kognitif 2026/2027</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
+        .step { display: none; }
+        .step.active { display: block; }
+        .emoji-radio:checked + label {
+            border-color: #4f46e5;
+            background-color: #eef2ff;
+            transform: scale(1.05);
+        }
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f4f6;
+            border-radius: 50%;
+            border-top-color: #4f46e5;
+            animation: spin 1s ease-in-out infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
+        <!-- Header -->
+        <div class="bg-indigo-600 p-6 text-white text-center">
+            <h1 class="text-2xl font-bold">Asesmen Diagnostik Non-Kognitif</h1>
+            <p class="opacity-90">Tahun Pelajaran 2026/2027</p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-gray-200 h-2">
+            <div id="progress" class="bg-indigo-400 h-2 transition-all duration-500" style="width: 20%"></div>
+        </div>
+
+        <form id="assessmentForm" class="p-6 md:p-10">
+            
+            <!-- STEP 1: Identitas -->
+            <div class="step active" id="step1">
+                <h2 class="text-xl font-semibold mb-6 flex items-center">
+                    <span class="bg-indigo-100 text-indigo-600 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">1</span>
+                    Halo! Kenalan Dulu Yuk
+                </h2>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Nama Lengkap</label>
+                        <input type="text" name="nama" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Kelas</label>
+                        <input type="text" name="kelas" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="Contoh: 7A">
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2: Aspek Sosial Emosional (Perasaan) -->
+            <div class="step" id="step2">
+                <h2 class="text-xl font-semibold mb-6 flex items-center">
+                    <span class="bg-indigo-100 text-indigo-600 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">2</span>
+                    Bagaimana Perasaanmu?
+                </h2>
+                
+                <div class="mb-8">
+                    <p class="font-medium mb-4">1. Kondisi perasaan saat bersiap berangkat sekolah:</p>
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+                        <div class="relative">
+                            <input type="radio" name="perasaan_berangkat" value="Senang" id="p1a" class="hidden emoji-radio" required>
+                            <label for="p1a" class="flex flex-col items-center p-3 border-2 rounded-xl cursor-pointer hover:bg-gray-50 transition">
+                                <span class="text-3xl mb-1">😊</span>
+                                <span class="text-xs text-center font-medium">Senang</span>
+                            </label>
+                        </div>
+                        <div class="relative">
+                            <input type="radio" name="perasaan_berangkat" value="Biasa Saja" id="p1b" class="hidden emoji-radio">
+                            <label for="p1b" class="flex flex-col items-center p-3 border-2 rounded-xl cursor-pointer hover:bg-gray-50 transition">
+                                <span class="text-3xl mb-1">😐</span>
+                                <span class="text-xs text-center font-medium">Biasa saja</span>
+                            </label>
+                        </div>
+                        <div class="relative">
+                            <input type="radio" name="perasaan_berangkat" value="Malas" id="p1c" class="hidden emoji-radio">
+                            <label for="p1c" class="flex flex-col items-center p-3 border-2 rounded-xl cursor-pointer hover:bg-gray-50 transition">
+                                <span class="text-3xl mb-1">🥱</span>
+                                <span class="text-xs text-center font-medium">Malas</span>
+                            </label>
+                        </div>
+                        <div class="relative">
+                            <input type="radio" name="perasaan_berangkat" value="Takut" id="p1d" class="hidden emoji-radio">
+                            <label for="p1d" class="flex flex-col items-center p-3 border-2 rounded-xl cursor-pointer hover:bg-gray-50 transition">
+                                <span class="text-3xl mb-1">😰</span>
+                                <span class="text-xs text-center font-medium">Takut</span>
+                            </label>
+                        </div>
+                        <div class="relative">
+                            <input type="radio" name="perasaan_berangkat" value="Sedih" id="p1e" class="hidden emoji-radio">
+                            <label for="p1e" class="flex flex-col items-center p-3 border-2 rounded-xl cursor-pointer hover:bg-gray-50 transition">
+                                <span class="text-3xl mb-1">😢</span>
+                                <span class="text-xs text-center font-medium">Sedih</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <p class="font-medium mb-4">2. Yang paling sering dirasakan saat belajar:</p>
+                    <select name="perasaan_belajar" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none" required>
+                        <option value="">-- Pilih salah satu --</option>
+                        <option value="Penasaran">Penasaran dan ingin tahu banyak hal</option>
+                        <option value="Bosan">Bosan dan ingin cepat pulang</option>
+                        <option value="Bingung">Bingung tapi takut bertanya</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- STEP 3: Aspek Sosial Emosional (Pernyataan) -->
+            <div class="step" id="step3">
+                <h2 class="text-xl font-semibold mb-4 flex items-center">
+                    <span class="bg-indigo-100 text-indigo-600 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">3</span>
+                    Tentang Dirimu & Sekolah
+                </h2>
+                <p class="text-sm text-gray-500 mb-6">Pilih 'Ya' atau 'Tidak' sesuai keadaanmu.</p>
+                <div class="space-y-4 max-h-[400px] overflow-y-auto pr-2">
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <span class="text-sm">Saya senang dan nyaman berada di sekolah</span>
+                        <div class="flex gap-2">
+                            <label class="px-3 py-1 bg-white border rounded text-xs cursor-pointer"><input type="radio" name="q_se_1" value="Ya" required> Ya</label>
+                            <label class="px-3 py-1 bg-white border rounded text-xs cursor-pointer"><input type="radio" name="q_se_1" value="Tidak"> Tidak</label>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <span class="text-sm">Saya berani bertanya kepada guru jika belum paham</span>
+                        <div class="flex gap-2">
+                            <label class="px-3 py-1 bg-white border rounded text-xs cursor-pointer"><input type="radio" name="q_se_2" value="Ya" required> Ya</label>
+                            <label class="px-3 py-1 bg-white border rounded text-xs cursor-pointer"><input type="radio" name="q_se_2" value="Tidak"> Tidak</label>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <span class="text-sm">Saya mempunyai teman dekat di sekolah</span>
+                        <div class="flex gap-2">
+                            <label class="px-3 py-1 bg-white border rounded text-xs cursor-pointer"><input type="radio" name="q_se_3" value="Ya" required> Ya</label>
+                            <label class="px-3 py-1 bg-white border rounded text-xs cursor-pointer"><input type="radio" name="q_se_3" value="Tidak"> Tidak</label>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <span class="text-sm">Saya pernah bertengkar / dijauhi teman</span>
+                        <div class="flex gap-2">
+                            <label class="px-3 py-1 bg-white border rounded text-xs cursor-pointer"><input type="radio" name="q_se_4" value="Ya" required> Ya</label>
+                            <label class="px-3 py-1 bg-white border rounded text-xs cursor-pointer"><input type="radio" name="q_se_4" value="Tidak"> Tidak</label>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <span class="text-sm">Saya bangga terhadap diri saya sendiri</span>
+                        <div class="flex gap-2">
+                            <label class="px-3 py-1 bg-white border rounded text-xs cursor-pointer"><input type="radio" name="q_se_5" value="Ya" required> Ya</label>
+                            <label class="px-3 py-1 bg-white border rounded text-xs cursor-pointer"><input type="radio" name="q_se_5" value="Tidak"> Tidak</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 4: Dukungan Belajar -->
+            <div class="step" id="step4">
+                <h2 class="text-xl font-semibold mb-6 flex items-center">
+                    <span class="bg-indigo-100 text-indigo-600 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">4</span>
+                    Dukungan Belajar di Rumah
+                </h2>
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Di rumah aku tinggal bersama:</label>
+                        <input type="text" name="tinggal_bersama" placeholder="Contoh: Ayah, Ibu, Adik" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-3 border rounded-lg">
+                            <p class="text-xs font-bold uppercase text-gray-400 mb-2">Kebiasaan Sehat</p>
+                            <div class="space-y-2">
+                                <label class="flex items-center text-sm"><input type="checkbox" name="habits" value="Makan Teratur" class="mr-2"> Saya makan teratur</label>
+                                <label class="flex items-center text-sm"><input type="checkbox" name="habits" value="Beribadah" class="mr-2"> Rutin beribadah</label>
+                                <label class="flex items-center text-sm text-red-500"><input type="checkbox" name="habits" value="Begadang" class="mr-2"> Sering tidur larut malam</label>
+                            </div>
+                        </div>
+                        <div class="p-3 border rounded-lg">
+                            <p class="text-xs font-bold uppercase text-gray-400 mb-2">Fasilitas</p>
+                            <div class="space-y-2">
+                                <label class="flex items-center text-sm"><input type="checkbox" name="facility" value="Tempat Nyaman" class="mr-2"> Tempat belajar nyaman</label>
+                                <label class="flex items-center text-sm"><input type="checkbox" name="facility" value="Alat Lengkap" class="mr-2"> Buku & Alat lengkap</label>
+                                <label class="flex items-center text-sm"><input type="checkbox" name="facility" value="Support Ortu" class="mr-2"> Ortu memberi semangat</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 5: Minat & Harapan -->
+            <div class="step" id="step5">
+                <h2 class="text-xl font-semibold mb-6 flex items-center">
+                    <span class="bg-indigo-100 text-indigo-600 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">5</span>
+                    Minat, Bakat, & Harapan
+                </h2>
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Hal yang paling aku sukai (pilih beberapa):</label>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+                            <label class="flex items-center p-2 bg-gray-50 rounded text-sm"><input type="checkbox" name="hobi" value="Menyanyi" class="mr-2"> Menyanyi</label>
+                            <label class="flex items-center p-2 bg-gray-50 rounded text-sm"><input type="checkbox" name="hobi" value="Menari" class="mr-2"> Menari</label>
+                            <label class="flex items-center p-2 bg-gray-50 rounded text-sm"><input type="checkbox" name="hobi" value="Menggambar" class="mr-2"> Menggambar</label>
+                            <label class="flex items-center p-2 bg-gray-50 rounded text-sm"><input type="checkbox" name="hobi" value="Olahraga" class="mr-2"> Olahraga</label>
+                            <label class="flex items-center p-2 bg-gray-50 rounded text-sm"><input type="checkbox" name="hobi" value="Memasak" class="mr-2"> Memasak</label>
+                            <label class="flex items-center p-2 bg-gray-50 rounded text-sm"><input type="checkbox" name="hobi" value="Game/Komputer" class="mr-2"> Main Komputer</label>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">3 Harapan dari Guruku:</label>
+                        <textarea name="harapan_guru" rows="3" placeholder="Tuliskan di sini..." class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">3 Hal yang ingin aku capai tahun ini:</label>
+                        <textarea name="goals" rows="3" placeholder="Tuliskan di sini..." class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="mt-10 flex justify-between">
+                <button type="button" id="prevBtn" class="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition hidden">Kembali</button>
+                <button type="button" id="nextBtn" class="ml-auto px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition shadow-md">Lanjut</button>
+                <button type="submit" id="submitBtn" class="ml-auto px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition shadow-md hidden">Kirim Jawaban</button>
+            </div>
+        </form>
+
+        <!-- Final Message -->
+        <div id="finishMessage" class="hidden p-10 text-center">
+            <div class="text-6xl mb-4">🎉</div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">Terima Kasih!</h2>
+            <p class="text-gray-600">Jawabanmu sudah tersimpan. Kejujuranmu sangat membantu bapak/ibu guru untuk mengenalmu lebih baik.</p>
+            <div id="loadingIndicator" class="mt-6 text-center hidden">
+                <div class="loading mx-auto mb-2"></div>
+                <p class="text-sm text-gray-500">Menyimpan data...</p>
+            </div>
+            <button onclick="location.reload()" class="mt-6 px-4 py-2 text-indigo-600 font-medium">Isi ulang?</button>
+        </div>
+
+        <!-- Error Message -->
+        <div id="errorMessage" class="hidden p-10 text-center">
+            <div class="text-5xl mb-4">❌</div>
+            <h2 class="text-2xl font-bold text-red-600 mb-2">Oops! Ada Error</h2>
+            <p id="errorText" class="text-gray-600 mb-4"></p>
+            <button onclick="location.reload()" class="mt-6 px-4 py-2 bg-indigo-600 text-white rounded-lg">Coba Lagi</button>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
